@@ -188,7 +188,7 @@ class LatLonSpherical {
      */
     distanceTo(point, radius=6371e3) {
         if (!(point instanceof LatLonSpherical)) point = LatLonSpherical.parse(point); // allow literal forms
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         // a = sin²(Δφ/2) + cos(φ1)⋅cos(φ2)⋅sin²(Δλ/2)
         // δ = 2·atan2(√(a), √(1−a))

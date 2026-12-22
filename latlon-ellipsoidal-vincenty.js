@@ -169,7 +169,7 @@ class LatLonEllipsoidal_Vincenty extends LatLonEllipsoidal {
         const inverse = this.inverse(point);
         const dist = inverse.distance;
         const brng = inverse.initialBearing;
-        return isNaN(brng) ? this : this.destinationPoint(dist*fraction, brng);
+        return Number.isNaN(brng) ? this : this.destinationPoint(dist*fraction, brng);
     }
 
 

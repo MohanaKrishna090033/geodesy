@@ -98,7 +98,7 @@ class LatLonEllipsoidal {
     set lat(lat) {
         if (lat == null) throw new TypeError(`invalid lat ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid lat ‘${lat}’`);
+        if (Number.isNaN(this._lat)) throw new TypeError(`invalid lat ‘${lat}’`);
     }
     set latitude(lat) {
         if (lat == null) throw new TypeError(`invalid latitude ‘${lat}’`);

@@ -173,7 +173,7 @@ class LatLonNvectorSpherical {
      */
     distanceTo(point, radius=6371e3) {
         if (!(point instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid point ‘${point}’`);
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         const R = Number(radius);
 

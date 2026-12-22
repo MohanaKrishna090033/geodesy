@@ -403,7 +403,7 @@ class Cartesian extends Vector3d {
         const cosβ = sinβ / tanβ;
 
         // geodetic latitude (Bowring eqn.18: tanφ = z+ε²⋅b⋅sin³β / p−e²⋅cos³β)
-        const φ = isNaN(cosβ) ? 0 : Math.atan2(z + ε2*b*sinβ*sinβ*sinβ, p - e2*a*cosβ*cosβ*cosβ);
+        const φ = Number.isNaN(Number(cosβ)) ? 0 : Math.atan2(z + ε2*b*sinβ*sinβ*sinβ, p - e2*a*cosβ*cosβ*cosβ);
 
         // longitude
         const λ = Math.atan2(y, x);

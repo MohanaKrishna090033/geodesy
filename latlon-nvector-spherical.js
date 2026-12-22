@@ -345,8 +345,8 @@ class LatLonNvectorSpherical {
      */
     destinationPoint(distance, bearing, radius=6371e3) {
         if (distance == null || Number.isNaN(Number(distance))) throw new TypeError(`invalid distance ‘${distance}’`);
-        if (bearing == null || isNaN(bearing)) throw new TypeError(`invalid bearing ‘${bearing}’`);
-        if (radius == null || isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (bearing == null || Number.isNaN(Number(bearing))) throw new TypeError(`invalid bearing ‘${bearing}’`);
+        if (radius == null || Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         const n1 = this.toNvector();           // Gade's n_EA_E
         const δ = distance / radius;           // angular distance in radians

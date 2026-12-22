@@ -363,7 +363,7 @@ class LatLonSpherical {
     destinationPoint(distance, bearing, radius=6371e3) {
         if (isNaN(distance)) throw new TypeError(`invalid distance ‘${distance}’`);
         if (Number.isNaN(Number(bearing))) throw new TypeError(`invalid bearing ‘${bearing}’`);
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         // sinφ2 = sinφ1⋅cosδ + cosφ1⋅sinδ⋅cosθ
         // tanΔλ = sinθ⋅sinδ⋅cosφ1 / cosδ−sinφ1⋅sinφ2

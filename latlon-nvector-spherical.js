@@ -86,7 +86,7 @@ class LatLonNvectorSpherical {
     set lng(lon) {
         if (lon == null) throw new TypeError(`invalid lng ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
     }
     set longitude(lon) {
         if (lon == null) throw new TypeError(`invalid longitude ‘${lon}’`);

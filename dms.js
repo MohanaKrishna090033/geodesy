@@ -112,7 +112,7 @@ class Dms {
      * @returns {string} Degrees formatted as deg/min/secs according to specified format.
      */
     static toDms(deg, format='d', dp=undefined) {
-        if (isNaN(deg)) return null;  // give up here if we can't make a number from deg
+        if (Number.isNaN(Number(deg))) return null;  // give up here if we can't make a number from deg
         if (typeof deg == 'string' && deg.trim() == '') return null;
         if (typeof deg == 'boolean') return null;
         if (deg == Infinity) return null;

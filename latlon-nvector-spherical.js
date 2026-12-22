@@ -403,7 +403,7 @@ class LatLonNvectorSpherical {
 
         // validate parameters
         if (Number.isNaN(Number(path1brngEnd))) throw new TypeError(`invalid path1brngEnd ‘${path1brngEnd}’`);
-        if (isNaN(path2brngEnd)) throw new TypeError(`invalid path2brngEnd ‘${path2brngEnd}’`);
+        if (Number.isNaN(Number(path2brngEnd))) throw new TypeError(`invalid path2brngEnd ‘${path2brngEnd}’`);
         if (limit != undefined) throw new TypeError('limit not applicable to intersection by bearings');
 
         // use intersectionByBearings() to find solution

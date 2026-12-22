@@ -555,7 +555,7 @@ class LatLonNvectorSpherical {
      */
     alongTrackDistanceTo(pathStart, pathBrngEnd, radius=6371e3) {
         if (!(pathStart instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid pathStart ‘${pathStart}’`);
-        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !isNaN(pathBrngEnd))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
+        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !Number.isNaN(Number(pathBrngEnd)))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
 
         const p = this.toNvector();
         const R = Number(radius);

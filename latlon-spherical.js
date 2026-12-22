@@ -404,8 +404,8 @@ class LatLonSpherical {
     static intersection(p1, brng1, p2, brng2) {
         if (!(p1 instanceof LatLonSpherical)) p1 = LatLonSpherical.parse(p1); // allow literal forms
         if (!(p2 instanceof LatLonSpherical)) p2 = LatLonSpherical.parse(p2); // allow literal forms
-        if (isNaN(brng1)) throw new TypeError(`invalid brng1 ‘${brng1}’`);
-        if (isNaN(brng2)) throw new TypeError(`invalid brng2 ‘${brng2}’`);
+        if (Number.isNaN(Number(brng1))) throw new TypeError(`invalid brng1 ‘${brng1}’`);
+        if (Number.isNaN(Number(brng2))) throw new TypeError(`invalid brng2 ‘${brng2}’`);
 
         // see www.edwilliams.org/avform.htm#Intersection
 

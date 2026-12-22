@@ -136,7 +136,7 @@ class LatLonEllipsoidal {
     set height(height) {
         if (height == null) throw new TypeError(`invalid height ‘${height}’`);
         this._height = Number(height);
-        if (isNaN(this._height)) throw new TypeError(`invalid height ‘${height}’`);
+        if (Number.isNaN(this._height)) throw new TypeError(`invalid height ‘${height}’`);
     }
 
 

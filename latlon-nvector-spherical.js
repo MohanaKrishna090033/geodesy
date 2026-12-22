@@ -344,7 +344,7 @@ class LatLonNvectorSpherical {
      *   const p2 = p1.destinationPoint(7794, 300.7); // 51.5136°N, 000.0983°W
      */
     destinationPoint(distance, bearing, radius=6371e3) {
-        if (distance == null || isNaN(distance)) throw new TypeError(`invalid distance ‘${distance}’`);
+        if (distance == null || Number.isNaN(Number(distance))) throw new TypeError(`invalid distance ‘${distance}’`);
         if (bearing == null || isNaN(bearing)) throw new TypeError(`invalid bearing ‘${bearing}’`);
         if (radius == null || isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
 

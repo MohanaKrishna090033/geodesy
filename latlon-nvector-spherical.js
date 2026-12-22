@@ -202,7 +202,7 @@ class LatLonNvectorSpherical {
      */
     initialBearingTo(point) {
         if (!(point instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid point ‘${point}’`);
-        if (this.equals(point)) return NaN; // coincident points
+        if (this.equals(point)) return Number.NaN; // coincident points
 
         const p1 = this.toNvector();
         const p2 = point.toNvector();

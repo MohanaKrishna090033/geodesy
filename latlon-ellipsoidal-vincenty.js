@@ -62,7 +62,7 @@ class LatLonEllipsoidal_Vincenty extends LatLonEllipsoidal {
             const dist = this.inverse(point).distance;
             return Number(dist.toFixed(3)); // round to 1mm precision
         } catch (e) {
-            if (e instanceof EvalError) return NaN; // λ > π or failed to converge
+            if (e instanceof EvalError) return Number.NaN; // λ > π or failed to converge
             throw e;
         }
     }

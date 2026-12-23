@@ -116,7 +116,7 @@ class LatLonEllipsoidal {
     set lon(lon) {
         if (lon == null) throw new TypeError(`invalid lon ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
     }
     set lng(lon) {
         if (lon == null) throw new TypeError(`invalid lng ‘${lon}’`);

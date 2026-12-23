@@ -60,12 +60,12 @@ class LatLonSpherical {
     set lat(lat) {
         if (lat == null) throw new TypeError(`invalid lat ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid lat ‘${lat}’`);
+        if (Number.isNaN(Number(this._lat))) throw new TypeError(`invalid lat ‘${lat}’`);
     }
     set latitude(lat) {
         if (lat == null) throw new TypeError(`invalid latitude ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid latitude ‘${lat}’`);
+        if (Number.isNaN(Number(this._lat))) throw new TypeError(`invalid latitude ‘${lat}’`);
     }
 
     /**
@@ -78,17 +78,17 @@ class LatLonSpherical {
     set lon(lon) {
         if (lon == null) throw new TypeError(`invalid lon ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
+        if (Number.isNaN(Number(this._lon))) throw new TypeError(`invalid lon ‘${lon}’`);
     }
     set lng(lon) {
         if (lon == null) throw new TypeError(`invalid lng ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
+        if (Number.isNaN(Number(this._lon))) throw new TypeError(`invalid lng ‘${lon}’`);
     }
     set longitude(lon) {
         if (lon == null) throw new TypeError(`invalid longitude ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid longitude ‘${lon}’`);
+        if (Number.isNaN(Number(this._lon))) throw new TypeError(`invalid longitude ‘${lon}’`);
     }
 
 
@@ -188,7 +188,7 @@ class LatLonSpherical {
      */
     distanceTo(point, radius=6371e3) {
         if (!(point instanceof LatLonSpherical)) point = LatLonSpherical.parse(point); // allow literal forms
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         // a = sin²(Δφ/2) + cos(φ1)⋅cos(φ2)⋅sin²(Δλ/2)
         // δ = 2·atan2(√(a), √(1−a))
@@ -362,8 +362,8 @@ class LatLonSpherical {
      */
     destinationPoint(distance, bearing, radius=6371e3) {
         if (isNaN(distance)) throw new TypeError(`invalid distance ‘${distance}’`);
-        if (isNaN(bearing)) throw new TypeError(`invalid bearing ‘${bearing}’`);
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(bearing))) throw new TypeError(`invalid bearing ‘${bearing}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         // sinφ2 = sinφ1⋅cosδ + cosφ1⋅sinδ⋅cosθ
         // tanΔλ = sinθ⋅sinδ⋅cosφ1 / cosδ−sinφ1⋅sinφ2
@@ -404,8 +404,8 @@ class LatLonSpherical {
     static intersection(p1, brng1, p2, brng2) {
         if (!(p1 instanceof LatLonSpherical)) p1 = LatLonSpherical.parse(p1); // allow literal forms
         if (!(p2 instanceof LatLonSpherical)) p2 = LatLonSpherical.parse(p2); // allow literal forms
-        if (isNaN(brng1)) throw new TypeError(`invalid brng1 ‘${brng1}’`);
-        if (isNaN(brng2)) throw new TypeError(`invalid brng2 ‘${brng2}’`);
+        if (Number.isNaN(Number(brng1))) throw new TypeError(`invalid brng1 ‘${brng1}’`);
+        if (Number.isNaN(Number(brng2))) throw new TypeError(`invalid brng2 ‘${brng2}’`);
 
         // see www.edwilliams.org/avform.htm#Intersection
 

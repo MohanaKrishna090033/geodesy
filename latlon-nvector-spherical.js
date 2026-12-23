@@ -68,7 +68,7 @@ class LatLonNvectorSpherical {
     set latitude(lat) {
         if (lat == null) throw new TypeError(`invalid latitude ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid latitude ‘${lat}’`);
+        if (Number.isNaN(this._lat)) throw new TypeError(`invalid latitude ‘${lat}’`);
     }
 
     /**
@@ -81,17 +81,17 @@ class LatLonNvectorSpherical {
     set lon(lon) {
         if (lon == null) throw new TypeError(`invalid lon ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
     }
     set lng(lon) {
         if (lon == null) throw new TypeError(`invalid lng ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
     }
     set longitude(lon) {
         if (lon == null) throw new TypeError(`invalid longitude ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid longitude ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid longitude ‘${lon}’`);
     }
 
 
@@ -173,7 +173,7 @@ class LatLonNvectorSpherical {
      */
     distanceTo(point, radius=6371e3) {
         if (!(point instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid point ‘${point}’`);
-        if (isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         const R = Number(radius);
 
@@ -202,7 +202,7 @@ class LatLonNvectorSpherical {
      */
     initialBearingTo(point) {
         if (!(point instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid point ‘${point}’`);
-        if (this.equals(point)) return NaN; // coincident points
+        if (this.equals(point)) return Number.NaN; // coincident points
 
         const p1 = this.toNvector();
         const p2 = point.toNvector();
@@ -344,9 +344,9 @@ class LatLonNvectorSpherical {
      *   const p2 = p1.destinationPoint(7794, 300.7); // 51.5136°N, 000.0983°W
      */
     destinationPoint(distance, bearing, radius=6371e3) {
-        if (distance == null || isNaN(distance)) throw new TypeError(`invalid distance ‘${distance}’`);
-        if (bearing == null || isNaN(bearing)) throw new TypeError(`invalid bearing ‘${bearing}’`);
-        if (radius == null || isNaN(radius)) throw new TypeError(`invalid radius ‘${radius}’`);
+        if (distance == null || Number.isNaN(Number(distance))) throw new TypeError(`invalid distance ‘${distance}’`);
+        if (bearing == null || Number.isNaN(Number(bearing))) throw new TypeError(`invalid bearing ‘${bearing}’`);
+        if (radius == null || Number.isNaN(Number(radius))) throw new TypeError(`invalid radius ‘${radius}’`);
 
         const n1 = this.toNvector();           // Gade's n_EA_E
         const δ = distance / radius;           // angular distance in radians
@@ -402,8 +402,8 @@ class LatLonNvectorSpherical {
         if (path2brngEnd instanceof LatLonNvectorSpherical) path2brngEnd = path2start.initialBearingTo(path2brngEnd);
 
         // validate parameters
-        if (isNaN(path1brngEnd)) throw new TypeError(`invalid path1brngEnd ‘${path1brngEnd}’`);
-        if (isNaN(path2brngEnd)) throw new TypeError(`invalid path2brngEnd ‘${path2brngEnd}’`);
+        if (Number.isNaN(Number(path1brngEnd))) throw new TypeError(`invalid path1brngEnd ‘${path1brngEnd}’`);
+        if (Number.isNaN(Number(path2brngEnd))) throw new TypeError(`invalid path2brngEnd ‘${path2brngEnd}’`);
         if (limit != undefined) throw new TypeError('limit not applicable to intersection by bearings');
 
         // use intersectionByBearings() to find solution
@@ -519,7 +519,7 @@ class LatLonNvectorSpherical {
      */
     crossTrackDistanceTo(pathStart, pathBrngEnd, radius=6371e3) {
         if (!(pathStart instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid pathStart ‘${pathStart}’`);
-        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !isNaN(pathBrngEnd))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
+        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !Number.isNaN(Number(pathBrngEnd)))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
 
         if (this.equals(pathStart)) return 0;
 
@@ -555,7 +555,7 @@ class LatLonNvectorSpherical {
      */
     alongTrackDistanceTo(pathStart, pathBrngEnd, radius=6371e3) {
         if (!(pathStart instanceof LatLonNvectorSpherical)) throw new TypeError(`invalid pathStart ‘${pathStart}’`);
-        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !isNaN(pathBrngEnd))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
+        if (!(pathBrngEnd instanceof LatLonNvectorSpherical || !Number.isNaN(Number(pathBrngEnd)))) throw new TypeError(`invalid pathBrngEnd ‘${pathBrngEnd}’`);
 
         const p = this.toNvector();
         const R = Number(radius);

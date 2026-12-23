@@ -88,7 +88,7 @@ class Vector3d {
      * @returns {Vector3d} Vector scaled by x.
      */
     times(x) {
-        if (isNaN(x)) throw new TypeError(`invalid scalar value ‘${x}’`);
+        if (Number.isNaN(Number(x))) throw new TypeError(`invalid scalar value ‘${x}’`);
 
         return new Vector3d(this.x * x, this.y * x, this.z * x);
     }
@@ -101,7 +101,7 @@ class Vector3d {
      * @returns {Vector3d} Vector divided by x.
      */
     dividedBy(x) {
-        if (isNaN(x)) throw new TypeError(`invalid scalar value ‘${x}’`);
+        if (Number.isNaN(Number(x))) throw new TypeError(`invalid scalar value ‘${x}’`);
 
         return new Vector3d(this.x / x, this.y / x, this.z / x);
     }

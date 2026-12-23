@@ -98,12 +98,12 @@ class LatLonEllipsoidal {
     set lat(lat) {
         if (lat == null) throw new TypeError(`invalid lat ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid lat ‘${lat}’`);
+        if (Number.isNaN(this._lat)) throw new TypeError(`invalid lat ‘${lat}’`);
     }
     set latitude(lat) {
         if (lat == null) throw new TypeError(`invalid latitude ‘${lat}’`);
         this._lat = isNaN(lat) ? Dms.wrap90(Dms.parse(lat)) : Dms.wrap90(Number(lat));
-        if (isNaN(this._lat)) throw new TypeError(`invalid latitude ‘${lat}’`);
+        if (Number.isNaN(this._lat)) throw new TypeError(`invalid latitude ‘${lat}’`);
     }
 
     /**
@@ -116,17 +116,17 @@ class LatLonEllipsoidal {
     set lon(lon) {
         if (lon == null) throw new TypeError(`invalid lon ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
+        if (Number.isNaN(this._lon)) throw new TypeError(`invalid lon ‘${lon}’`);
     }
     set lng(lon) {
         if (lon == null) throw new TypeError(`invalid lng ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid lng ‘${lon}’`);
+        if (Number.isNaN(Number(this._lon))) throw new TypeError(`invalid lng ‘${lon}’`);
     }
     set longitude(lon) {
         if (lon == null) throw new TypeError(`invalid longitude ‘${lon}’`);
         this._lon = isNaN(lon) ? Dms.wrap180(Dms.parse(lon)) : Dms.wrap180(Number(lon));
-        if (isNaN(this._lon)) throw new TypeError(`invalid longitude ‘${lon}’`);
+        if (Number.isNaN(Number(this._lon))) throw new TypeError(`invalid longitude ‘${lon}’`);
     }
 
     /**
@@ -136,7 +136,7 @@ class LatLonEllipsoidal {
     set height(height) {
         if (height == null) throw new TypeError(`invalid height ‘${height}’`);
         this._height = Number(height);
-        if (isNaN(this._height)) throw new TypeError(`invalid height ‘${height}’`);
+        if (Number.isNaN(this._height)) throw new TypeError(`invalid height ‘${height}’`);
     }
 
 
@@ -403,7 +403,7 @@ class Cartesian extends Vector3d {
         const cosβ = sinβ / tanβ;
 
         // geodetic latitude (Bowring eqn.18: tanφ = z+ε²⋅b⋅sin³β / p−e²⋅cos³β)
-        const φ = isNaN(cosβ) ? 0 : Math.atan2(z + ε2*b*sinβ*sinβ*sinβ, p - e2*a*cosβ*cosβ*cosβ);
+        const φ = Number.isNaN(Number(cosβ)) ? 0 : Math.atan2(z + ε2*b*sinβ*sinβ*sinβ, p - e2*a*cosβ*cosβ*cosβ);
 
         // longitude
         const λ = Math.atan2(y, x);

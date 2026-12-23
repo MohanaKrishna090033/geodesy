@@ -358,7 +358,7 @@ class Cartesian_ReferenceFrame extends Cartesian {
         return this._epoch ? this._epoch : (this._referenceFrame ? this._referenceFrame.epoch : undefined);
     }
     set epoch(epoch) {
-        if (isNaN(Number(epoch))) throw new TypeError(`invalid epoch ’${epoch}’`);
+        if (Number.isNaN(Number(epoch))) throw new TypeError(`invalid epoch ’${epoch}’`);
         if (this._epoch != this._referenceFrame.epoch) this._epoch = Number(epoch);
     }
 
